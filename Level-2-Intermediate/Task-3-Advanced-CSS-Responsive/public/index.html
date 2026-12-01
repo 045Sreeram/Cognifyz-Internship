@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 3: Advanced CSS &amp; Responsive Design | Cognifyz</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top glass-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#hero">
+        <span class="brand-dot"></span>
+        Cognifyz Studio
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Capabilities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Connect</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-accent btn-sm px-3 rounded-pill" href="#projects">Explore Work</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Section 1: Animated Hero -->
+  <header id="hero" class="hero-section text-white position-relative overflow-hidden">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="container py-5 position-relative z-1">
+      <div class="row align-items-center g-5 py-lg-4">
+        <div class="col-lg-7 animate-slide-up">
+          <span class="badge rounded-pill text-bg-light text-primary mb-3 px-3 py-2 fw-semibold">
+            Level 2 &bull; Task 3: Advanced CSS &amp; Bootstrap 5
+          </span>
+          <h1 class="display-4 fw-bold lh-sm mb-3">
+            Crafting Responsive &amp; Motion-Rich Web Experiences
+          </h1>
+          <p class="lead text-white-75 mb-4">
+            A multi-section responsive showcase combining Bootstrap 5's grid system with CSS custom properties, keyframe animations, transitions, and fluid typography.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#roadmap" class="btn btn-accent btn-lg px-4 rounded-pill">View Curriculum</a>
+            <a href="#features" class="btn btn-outline-light btn-lg px-4 rounded-pill">Inspect Styling</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-glass-card p-4 rounded-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold">Responsive Breakpoints</span>
+              <span class="status-pulse">Live</span>
+            </div>
+            <div class="row g-3 text-center">
+              <div class="col-6">
+                <div class="metric-tile p-3 rounded-3">
+                  <div class="h3 fw-bold mb-0">4</div>
+                  <small class="text-white-75">Internship Levels</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile p-3 rounded-3">
+                  <div class="h3 fw-bold mb-0">8</div>
+                  <small class="text-white-75">Full Stack Tasks</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile p-3 rounded-3">
+                  <div class="h3 fw-bold mb-0">60fps</div>
+                  <small class="text-white-75">CSS Transitions</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile p-3 rounded-3">
+                  <div class="h3 fw-bold mb-0">100%</div>
+                  <small class="text-white-75">Fluid Grid</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 2: Features Grid -->
+  <section id="features" class="py-5 bg-light">
+    <div class="container py-4">
+      <div class="text-center max-w-650 mx-auto mb-5">
+        <span class="section-eyebrow">Design Architecture</span>
+        <h2 class="fw-bold mt-2">Modern CSS Techniques in Action</h2>
+        <p class="text-muted">Built using reusable tokens, smooth cubic-bezier hover physics, and adaptive mobile-first columns.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card card h-100 border-0 shadow-sm p-4">
+            <div class="icon-badge mb-3">01</div>
+            <h3 class="h5 fw-bold">CSS Variables &amp; Gradients</h3>
+            <p class="text-muted mb-0">Centralized theme tokens for colors, shadows, and border radii enable consistent styling across every breakpoint.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card card h-100 border-0 shadow-sm p-4">
+            <div class="icon-badge mb-3">02</div>
+            <h3 class="h5 fw-bold">Keyframe Motion</h3>
+            <p class="text-muted mb-0">Ambient floating orbs, staggered entrance animations, and pulsing status indicators bring static layouts to life.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card card h-100 border-0 shadow-sm p-4">
+            <div class="icon-badge mb-3">03</div>
+            <h3 class="h5 fw-bold">Bootstrap 5 Grid</h3>
+            <p class="text-muted mb-0">Responsive 12-column grid utilities seamlessly adapt cards and navigation from mobile phones to widescreen monitors.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Timeline / Roadmap -->
+  <section id="roadmap" class="py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <span class="section-eyebrow">Structured Progression</span>
+          <h2 class="fw-bold mt-2 mb-3">Four-Stage Full Stack Roadmap</h2>
+          <p class="text-muted mb-4">
+            Each level introduces deeper engineering layers—from server-rendered HTML forms to REST APIs, database persistence, OAuth, and background job queues.
+          </p>
+          <div class="p-4 rounded-4 bg-primary-subtle border border-primary-subtle">
+            <h3 class="h6 fw-bold text-primary mb-2">Responsive Check</h3>
+            <p class="small mb-0 text-secondary">Resize the browser window to see the two-column layout stack cleanly and navigation collapse into a drawer.</p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-badge bg-primary">L1</span>
+              <div class="timeline-card">
+                <h4 class="h6 fw-bold mb-1">Beginner: Express, EJS &amp; Validation</h4>
+                <p class="small text-muted mb-0">HTML forms, server-side rendering, inline styling, and dual client/server validation.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge bg-success">L2</span>
+              <div class="timeline-card">
+                <h4 class="h6 fw-bold mb-1">Intermediate: Responsive UI &amp; SPA Routing</h4>
+                <p class="small text-muted mb-0">Advanced CSS animations, Bootstrap 5 layouts, password strength checks, and dynamic DOM state.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge bg-warning text-dark">L3</span>
+              <div class="timeline-card">
+                <h4 class="h6 fw-bold mb-1">Advanced: RESTful APIs &amp; SQL Auth</h4>
+                <p class="small text-muted mb-0">Full CRUD API endpoints, SQLite persistence, password hashing, and token-protected routes.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-badge bg-danger">L4</span>
+              <div class="timeline-card">
+                <h4 class="h6 fw-bold mb-1">Expert: OAuth, Rate Limiting &amp; Queues</h4>
+                <p class="small text-muted mb-0">External API integration, OAuth 2.0 flow, custom middleware, worker queues, and TTL caching.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Portfolio Cards -->
+  <section id="projects" class="py-5 bg-dark text-white">
+    <div class="container py-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+        <div>
+          <span class="section-eyebrow text-info">Showcase</span>
+          <h2 class="fw-bold mt-2 mb-0">Featured Full Stack Modules</h2>
+        </div>
+        <span class="text-white-50 small">Hover cards to preview CSS transition elevation</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="showcase-card p-4 rounded-4 h-100">
+            <span class="badge bg-info text-dark mb-3">UI / UX</span>
+            <h3 class="h5 fw-bold">Adaptive Dashboard</h3>
+            <p class="text-white-75 small">Fluid CSS Grid metrics, animated progress bars, and responsive card breakpoints.</p>
+            <div class="progress mt-3" style="height: 6px;">
+              <div class="progress-bar bg-info" style="width: 92%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="showcase-card p-4 rounded-4 h-100">
+            <span class="badge bg-success mb-3">API &amp; Auth</span>
+            <h3 class="h5 fw-bold">Secure CRUD Service</h3>
+            <p class="text-white-75 small">REST endpoints backed by relational SQL storage and signed bearer authorization.</p>
+            <div class="progress mt-3" style="height: 6px;">
+              <div class="progress-bar bg-success" style="width: 88%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="showcase-card p-4 rounded-4 h-100">
+            <span class="badge bg-warning text-dark mb-3">Architecture</span>
+            <h3 class="h5 fw-bold">Async Job &amp; Cache Engine</h3>
+            <p class="text-white-75 small">Background task runner with retry policies and TTL response caching.</p>
+            <div class="progress mt-3" style="height: 6px;">
+              <div class="progress-bar bg-warning" style="width: 95%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Contact / Callout -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="cta-banner p-4 p-md-5 rounded-4 text-white d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+        <div>
+          <h2 class="fw-bold mb-2">Built for Every Screen Size</h2>
+          <p class="mb-0 text-white-75">Level 2 Task 3 demonstrates multi-section layout composition, Bootstrap 5 responsiveness, and CSS motion.</p>
+        </div>
+        <a href="#hero" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold flex-shrink-0">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 bg-white border-top text-center text-muted small">
+    <div class="container">
+      Cognifyz Technologies &bull; Full Stack Development Internship &bull; Task 3
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

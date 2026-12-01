@@ -1,0 +1,12 @@
+{
+  "name": "task-5-rest-api-frontend",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 3 Task 5: RESTful API Integration and Front-End Interaction",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

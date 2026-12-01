@@ -1,0 +1,12 @@
+{
+  "name": "task-4-complex-validation-dom-routing",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 2 Task 4: Complex Form Validation, Dynamic DOM Manipulation, and Client-Side Routing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

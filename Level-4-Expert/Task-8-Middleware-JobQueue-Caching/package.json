@@ -1,0 +1,12 @@
+{
+  "name": "task-8-middleware-jobqueue-caching",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 4 Task 8: Request Middleware, Background Job Queue, and Server-Side Caching",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

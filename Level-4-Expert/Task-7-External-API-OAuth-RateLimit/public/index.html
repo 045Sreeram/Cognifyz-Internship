@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 7: OAuth 2.0 PKCE, External APIs &amp; Rate Limiting</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">Level 4 &bull; Task 7</span>
+        <h1>OAuth 2.0 PKCE, External APIs &amp; Rate Limiting</h1>
+      </div>
+      <div class="rate-pill" id="ratePill">Rate Limit: -- / --</div>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. OAuth 2.0 Authorization Code + PKCE</h2>
+        <p class="muted">Generates a SHA-256 PKCE code challenge, exchanges authorization code for Bearer token, and fetches protected profile.</p>
+        <button id="oauthBtn" class="btn btn-primary" type="button">Run OAuth 2.0 PKCE Flow</button>
+        <pre id="oauthOutput" class="output-box">Not authenticated yet.</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. External APIs (Open-Meteo &amp; GitHub)</h2>
+        <div class="inline-row">
+          <input id="cityInput" type="text" value="Bengaluru" placeholder="City name..." />
+          <button id="weatherBtn" class="btn btn-primary" type="button">Fetch Weather</button>
+        </div>
+        <div class="inline-row mt-10">
+          <input id="githubInput" type="text" value="octocat" placeholder="GitHub username..." />
+          <button id="githubBtn" class="btn btn-outline" type="button">Fetch GitHub</button>
+        </div>
+        <pre id="externalOutput" class="output-box">Query an external API above.</pre>
+      </section>
+    </div>
+
+    <section class="card mt-20">
+      <h2>3. Rate Limiting &amp; Centralized Error Handling</h2>
+      <p class="muted">Trigger rapid requests to watch <code>X-RateLimit-Remaining</code> count down (and hit 429 when exceeded), or test structured error responses.</p>
+      <div class="inline-row">
+        <button id="burstBtn" class="btn btn-outline" type="button">Send 5 Rapid API Requests</button>
+        <button id="errBtn" class="btn btn-danger" type="button">Trigger Validation Error</button>
+      </div>
+      <pre id="errorOutput" class="output-box">Ready.</pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

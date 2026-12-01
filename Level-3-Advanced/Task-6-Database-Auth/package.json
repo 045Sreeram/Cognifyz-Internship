@@ -1,0 +1,12 @@
+{
+  "name": "task-6-database-auth",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 3 Task 6: Database Integration (SQLite) and User Authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 5: REST API Integration &amp; Front-End CRUD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">Level 3 &bull; Task 5</span>
+        <h1>Project Tracker REST API Client</h1>
+        <p class="muted">Communicates with Express REST endpoints (GET, POST, PUT, PATCH, DELETE) via Fetch API.</p>
+      </div>
+      <button id="refreshBtn" class="btn btn-outline" type="button">Refresh from API</button>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <h2 id="formTitle">Create Project</h2>
+        <form id="projectForm">
+          <input type="hidden" id="editId" />
+
+          <label for="title">Project Title</label>
+          <input id="title" type="text" required placeholder="e.g., Auth Gateway Service" />
+
+          <div class="row-2">
+            <div>
+              <label for="category">Category</label>
+              <select id="category">
+                <option value="Full Stack">Full Stack</option>
+                <option value="Frontend">Frontend</option>
+                <option value="Backend">Backend</option>
+                <option value="DevOps">DevOps</option>
+              </select>
+            </div>
+            <div>
+              <label for="priority">Priority</label>
+              <select id="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="Planned">Planned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="Brief technical summary..."></textarea>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Create via POST</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-outline" hidden>Cancel Edit</button>
+          </div>
+          <p id="apiMessage" class="api-message"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>API Records (<span id="recordCount">0</span>)</h2>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search title or description..." />
+            <select id="statusFilter">
+              <option value="All">All Statuses</option>
+              <option value="Planned">Planned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="projectsContainer" class="projects-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

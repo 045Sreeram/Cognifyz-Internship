@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 6: SQLite Database &amp; JWT Authentication</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">Level 3 &bull; Task 6</span>
+        <h1>Authenticated Portal (SQLite + JWT)</h1>
+      </div>
+      <div id="userBar" class="user-bar" hidden>
+        <span id="userLabel"></span>
+        <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div id="authSection" class="auth-grid">
+      <section class="card">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <label for="regName">Full Name</label>
+          <input id="regName" type="text" required placeholder="Ananya Rao" />
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" required placeholder="ananya@example.com" />
+          <label for="regPassword">Password (min 6 chars)</label>
+          <input id="regPassword" type="password" required minlength="6" placeholder="••••••••" />
+          <button type="submit" class="btn btn-primary mt-12">Register</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Sign In</h2>
+        <form id="loginForm">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" required placeholder="ananya@example.com" />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" />
+          <button type="submit" class="btn btn-primary mt-12">Login</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="appSection" class="app-grid" hidden>
+      <section class="card">
+        <h2>Submit Form Data to Database</h2>
+        <form id="submissionForm">
+          <label for="projectTitle">Project Title</label>
+          <input id="projectTitle" type="text" required placeholder="Task 6 Authenticated API" />
+          <label for="track">Track</label>
+          <select id="track">
+            <option value="Full Stack">Full Stack</option>
+            <option value="Backend">Backend</option>
+            <option value="Security">Security</option>
+          </select>
+          <label for="summary">Implementation Summary</label>
+          <textarea id="summary" rows="3" required placeholder="Describe database & auth features..."></textarea>
+          <button type="submit" class="btn btn-primary mt-12">Save to SQLite</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Your Protected Submissions</h2>
+        <div id="submissionsList" class="submissions-list"></div>
+      </section>
+    </div>
+
+    <p id="statusMsg" class="status-msg"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

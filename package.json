@@ -1,0 +1,19 @@
+{
+  "name": "cognifyz-full-stack-internship",
+  "version": "1.0.0",
+  "description": "Completed Cognifyz Full Stack Development Internship Tasks (Level 1 to Level 4, Tasks 1-8)",
+  "private": true,
+  "scripts": {
+    "task1": "node Level-1-Beginner/Task-1-HTML-SSR-Express/server.js",
+    "task2": "node Level-1-Beginner/Task-2-Inline-Styles-Validation/server.js",
+    "task5": "node Level-3-Advanced/Task-5-REST-API-Frontend/server.js",
+    "task6": "node Level-3-Advanced/Task-6-Database-Auth/server.js",
+    "task7": "node Level-4-Expert/Task-7-External-API-OAuth-RateLimit/server.js",
+    "task8": "node Level-4-Expert/Task-8-Middleware-JobQueue-Caching/server.js",
+    "test:all": "node tests/verify-all.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

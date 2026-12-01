@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 8: Middleware, Background Jobs &amp; Server Caching</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">Level 4 &bull; Task 8</span>
+        <h1>Server Operations: Middleware, Job Queue &amp; Caching</h1>
+      </div>
+      <span id="cacheStatsBadge" class="pill">Hit Rate: 0%</span>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Server-Side TTL/LRU Cache</h2>
+        <p class="muted">First call misses cache (~90ms compute); subsequent calls return <code>X-Cache: HIT</code> immediately.</p>
+        <div class="row">
+          <select id="bucketSelect">
+            <option value="daily">Daily Bucket</option>
+            <option value="weekly">Weekly Bucket</option>
+          </select>
+          <button id="fetchAnalyticsBtn" class="btn btn-primary" type="button">Fetch Analytics</button>
+          <button id="flushCacheBtn" class="btn btn-outline" type="button">Flush Cache</button>
+        </div>
+        <pre id="cacheOutput" class="output">Click Fetch Analytics to test caching.</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. Background Task Queue</h2>
+        <p class="muted">Enqueue async jobs processed by the background worker loop without blocking HTTP responses.</p>
+        <div class="row">
+          <select id="jobTypeSelect">
+            <option value="report.generate">report.generate</option>
+            <option value="email.digest">email.digest</option>
+          </select>
+          <button id="enqueueBtn" class="btn btn-primary" type="button">Enqueue Job</button>
+          <button id="refreshJobsBtn" class="btn btn-outline" type="button">Refresh</button>
+        </div>
+        <pre id="jobsOutput" class="output">No jobs queued yet.</pre>
+      </section>
+    </div>
+
+    <section class="card mt-20">
+      <div class="row-between">
+        <h2>3. Request Processing Middleware Logs</h2>
+        <button id="refreshLogsBtn" class="btn btn-outline" type="button">Refresh Logs</button>
+      </div>
+      <pre id="logsOutput" class="output">Loading middleware logs...</pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

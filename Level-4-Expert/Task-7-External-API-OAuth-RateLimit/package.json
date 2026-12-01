@@ -1,0 +1,12 @@
+{
+  "name": "task-7-external-api-oauth-ratelimit",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 4 Task 7: OAuth 2.0 PKCE, External API Integration, Rate Limiting & Error Handling",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

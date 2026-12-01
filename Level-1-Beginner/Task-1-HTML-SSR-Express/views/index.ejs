@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+</head>
+<body>
+  <header>
+    <h1>Cognifyz Full Stack Internship — Task 1</h1>
+    <p>HTML Structure, Express Server &amp; EJS Server-Side Rendering</p>
+    <hr />
+  </header>
+
+  <main>
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Intern Profile Submission Form</h2>
+      <form action="/submit" method="POST">
+        <p>
+          <label for="fullName">Full Name:</label><br />
+          <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name" />
+        </p>
+
+        <p>
+          <label for="email">Email Address:</label><br />
+          <input type="email" id="email" name="email" required placeholder="you@example.com" />
+        </p>
+
+        <p>
+          <label for="track">Internship Track:</label><br />
+          <select id="track" name="track">
+            <option value="Full Stack Development">Full Stack Development</option>
+            <option value="Frontend Engineering">Frontend Engineering</option>
+            <option value="Backend Engineering">Backend Engineering</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="experience">Experience Level:</label><br />
+          <select id="experience" name="experience">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="message">Learning Goals:</label><br />
+          <textarea id="message" name="message" rows="4" cols="40" placeholder="Share your goals for this internship..."></textarea>
+        </p>
+
+        <p>
+          <button type="submit">Submit Form to Server</button>
+          <button type="reset">Reset</button>
+        </p>
+      </form>
+    </section>
+
+    <hr />
+
+    <section aria-labelledby="recent-heading">
+      <h2 id="recent-heading">Server-Rendered Recent Submissions (<%= submissions.length %>)</h2>
+      <% if (submissions.length === 0) { %>
+        <p>No submissions yet. Fill out the form above to test server-side rendering.</p>
+      <% } else { %>
+        <ul>
+          <% submissions.forEach(function(item) { %>
+            <li>
+              <strong>#<%= item.id %> — <%= item.fullName %></strong>
+              (<%= item.email %>) | Track: <%= item.track %> | Level: <%= item.experience %><br />
+              <em>"<%= item.message %>"</em> — <small><%= item.submittedAt %></small>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+
+  <footer>
+    <hr />
+    <p><small>Level 1: Beginner | Task 1 — Rendered dynamically via EJS</small></p>
+  </footer>
+</body>
+</html>

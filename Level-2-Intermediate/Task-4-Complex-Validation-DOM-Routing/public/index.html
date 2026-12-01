@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 4: Complex Validation, Dynamic DOM &amp; Client-Side Routing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">L2 &bull; T4</span>
+        <span>Cognifyz Dynamic SPA</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Client-Side Routes">
+        <a href="#/overview" data-route="/overview" class="nav-link">Overview</a>
+        <a href="#/register" data-route="/register" class="nav-link">Validation Lab</a>
+        <a href="#/workspace" data-route="/workspace" class="nav-link">Dynamic DOM</a>
+        <a href="#/summary" data-route="/summary" class="nav-link">Saved State</a>
+      </nav>
+
+      <button id="themeToggle" class="btn btn-ghost" type="button">Toggle Theme</button>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- Route 1: Overview -->
+    <section id="view-overview" class="route-view" data-view="/overview">
+      <div class="card hero-card">
+        <h1>Complex Form Validation &amp; Dynamic DOM</h1>
+        <p class="muted">
+          Navigate seamlessly using hash-based client-side routing without full page reloads. Test real-time password strength rules, conditional inputs, dynamic DOM lists, and live state updates.
+        </p>
+        <div class="cta-row">
+          <a href="#/register" class="btn btn-primary">Open Validation Form &rarr;</a>
+          <a href="#/workspace" class="btn btn-outline">Try Dynamic Task Board</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card stat-card">
+          <span class="stat-label">Registered Profiles</span>
+          <strong id="overviewProfilesCount" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Active DOM Tasks</span>
+          <strong id="overviewTasksCount" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Current Route</span>
+          <strong id="currentRouteBadge" class="stat-value">/overview</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Route 2: Complex Form Validation -->
+    <section id="view-register" class="route-view" data-view="/register" hidden>
+      <div class="split-layout">
+        <div class="card">
+          <h2>Advanced Account &amp; Profile Validation</h2>
+          <p class="muted small">All fields validate dynamically as you type and on submit.</p>
+
+          <form id="complexForm" novalidate>
+            <div class="field-group">
+              <label for="username">Username (4–20 alphanumeric / underscore)</label>
+              <input id="username" name="username" type="text" placeholder="e.g., sree_dev01" autocomplete="off" />
+              <small class="field-feedback" id="feedback-username"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="developer@example.com" />
+              <small class="field-feedback" id="feedback-email"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="portfolioUrl">Portfolio / GitHub URL</label>
+              <input id="portfolioUrl" name="portfolioUrl" type="url" placeholder="https://github.com/username" />
+              <small class="field-feedback" id="feedback-portfolioUrl"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="role">Role</label>
+              <select id="role" name="role">
+                <option value="intern">Full Stack Intern</option>
+                <option value="team_lead">Team Lead (requires team size)</option>
+                <option value="reviewer">Code Reviewer</option>
+              </select>
+            </div>
+
+            <!-- Conditionally revealed DOM element -->
+            <div class="field-group" id="teamSizeGroup" hidden>
+              <label for="teamSize">Team Size (2–20)</label>
+              <input id="teamSize" name="teamSize" type="number" min="2" max="20" placeholder="5" />
+              <small class="field-feedback" id="feedback-teamSize"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="password">Password</label>
+              <div class="password-row">
+                <input id="password" name="password" type="password" placeholder="Create a strong password" />
+                <button type="button" id="togglePasswordBtn" class="btn btn-outline btn-sm">Show</button>
+              </div>
+              <div class="strength-track" aria-hidden="true">
+                <div id="strengthBar" class="strength-bar"></div>
+              </div>
+              <div class="strength-meta">
+                <span id="strengthLabel">Strength: Empty</span>
+              </div>
+              <ul class="rule-checklist" id="passwordChecklist">
+                <li data-rule="length">At least 8 characters</li>
+                <li data-rule="upper">Contains uppercase letter (A-Z)</li>
+                <li data-rule="lower">Contains lowercase letter (a-z)</li>
+                <li data-rule="digit">Contains a number (0-9)</li>
+                <li data-rule="special">Contains a special symbol (!@#$%^&amp;*)</li>
+              </ul>
+            </div>
+
+            <div class="field-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" />
+              <small class="field-feedback" id="feedback-confirmPassword"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="skillInput">Dynamic Skills Builder</label>
+              <div class="inline-add">
+                <input id="skillInput" type="text" placeholder="Add a skill (e.g., React, Express)" />
+                <button type="button" id="addSkillBtn" class="btn btn-outline">Add</button>
+              </div>
+              <div id="skillChips" class="chips-container"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Save Validated Profile</button>
+          </form>
+        </div>
+
+        <!-- Live DOM Preview Card -->
+        <aside class="card preview-card">
+          <h3>Live Profile Preview</h3>
+          <p class="muted small">Updates dynamically via DOM manipulation.</p>
+          <div class="preview-box">
+            <div class="avatar-circle" id="previewAvatar">?</div>
+            <h4 id="previewUsername">@username</h4>
+            <p id="previewEmail" class="muted">email@example.com</p>
+            <p id="previewRole" class="badge-pill">Full Stack Intern</p>
+            <p id="previewUrl" class="small muted">No portfolio URL</p>
+            <div id="previewSkills" class="chips-container"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Route 3: Dynamic DOM Workspace -->
+    <section id="view-workspace" class="route-view" data-view="/workspace" hidden>
+      <div class="card">
+        <div class="workspace-header">
+          <div>
+            <h2>Dynamic DOM Milestone Board</h2>
+            <p class="muted small">Create, filter, complete, and remove tasks without refreshing.</p>
+          </div>
+          <div class="filter-pills">
+            <button type="button" class="btn btn-sm btn-outline active-filter" data-filter="all">All</button>
+            <button type="button" class="btn btn-sm btn-outline" data-filter="active">Pending</button>
+            <button type="button" class="btn btn-sm btn-outline" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <form id="taskForm" class="inline-add mt-16">
+          <input id="taskTitleInput" type="text" placeholder="Add a milestone (e.g., Implement OAuth PKCE)" required />
+          <select id="taskPrioritySelect">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add Milestone</button>
+        </form>
+
+        <ul id="dynamicTaskList" class="task-list"></ul>
+      </div>
+    </section>
+
+    <!-- Route 4: Saved Profiles Summary -->
+    <section id="view-summary" class="route-view" data-view="/summary" hidden>
+      <div class="card">
+        <h2>Validated Profiles Stored in Client State</h2>
+        <p class="muted small">Every profile that passed complex validation appears below.</p>
+        <div id="savedProfilesList" class="profiles-grid"></div>
+      </div>
+    </section>
+
+    <!-- Fallback 404 Route -->
+    <section id="view-not-found" class="route-view" data-view="/404" hidden>
+      <div class="card">
+        <h2>404 — Route Not Found</h2>
+        <p class="muted">The requested client-side route does not exist.</p>
+        <a href="#/overview" class="btn btn-primary">Return to Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
